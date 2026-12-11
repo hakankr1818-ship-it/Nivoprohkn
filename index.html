@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NivoPro — Saha Kazı & Dolgu Ölçüm</title>
+<meta name="claude:search" content="Nivo (optik/dijital level) okumalarından kazı veya dolgu miktarını santimetre olarak hesaplayan saha aracı. Poligon kotu, geri okuma, proje kotu ve mira okumasını tuş takımıyla girersiniz; sonuç anında görünür. Eğimli kot hesabı, sesli okuma ve ölçüm kayıt defteri vardır. Koyu ve güneş altı açık tema içerir.">
+<style>
+:root{--bg:#090d16;--card:#0f172a;--btn:#1e293b;--btn2:#334155;--b1:#1e293b;--b2:#334155;--tx:#f8fafc;--mu:#94a3b8;--sky:#38bdf8;--amb:#fbbf24;--em:#34d399;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.sun{--bg:#f1f5f9;--card:#fff;--btn:#e2e8f0;--btn2:#cbd5e1;--b1:#cbd5e1;--b2:#94a3b8;--tx:#0f172a;--mu:#475569;--sky:#0284c7;--amb:#b45309;--em:#059669}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);touch-action:manipulation}
+body{display:flex;flex-direction:column;gap:6px;max-width:448px;margin:0 auto;padding:8px 12px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
+.brand{font-size:15px;font-weight:900}.brand span{color:var(--amb)}
+.sub{display:block;font-size:9px;font-weight:800;color:var(--em);text-transform:uppercase}
+.ay{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--b2);border-radius:12px;padding:4px 8px}
+.ay small{display:block;font-size:9px;font-weight:800;color:var(--amb);text-transform:uppercase;text-align:right}
+.ay b{font-size:13px;display:block;text-align:right}
+.ib{padding:6px;border-radius:9px;background:var(--btn);border:1px solid var(--b2);color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;gap:4px;min-height:32px;min-width:32px}
+.ib.on{background:rgba(245,158,11,.25);border-color:#f59e0b;color:#f59e0b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex-shrink:0}
+.box{cursor:pointer;border-radius:12px;background:var(--card);border:2px solid var(--b1);padding:5px 10px}
+.box.act{border-color:#0284c7;background:rgba(14,165,233,.15);box-shadow:0 0 0 2px rgba(56,189,248,.35)}
+.box.lk{opacity:.6}
+.box div{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--mu);text-transform:uppercase}
+.box b{display:block;font-size:19px;font-weight:900;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex-shrink:0}
+.chip{padding:7px 4px;border-radius:9px;background:var(--card);border:1px solid var(--b2);color:var(--tx);font-size:11px;font-weight:800;cursor:pointer}
+.res{border-radius:16px;border:2px solid #38bdf8;background:linear-gradient(135deg,#082f49,#0f172a 65%);padding:9px 13px;flex-shrink:0;color:#f8fafc}
+.res.kazi{border-color:#f43f5e;background:linear-gradient(135deg,#4c0519,#0f172a 65%)}
+.res.sifir{border-color:#34d399;background:linear-gradient(135deg,#064e3b,#0f172a 65%)}
+.meta{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#94a3b8;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:6px}
+.meta b{color:#fff}
+.main{display:flex;justify-content:space-between;align-items:center;margin:7px 0}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:900;background:#38bdf8;color:#090d16}
+.kazi .badge{background:#f43f5e;color:#fff}.sifir .badge{background:#34d399}
+.hint{font-size:11px;color:#cbd5e1;margin-top:4px}
+.big{font-size:32px;font-weight:900;color:#7dd3fc;text-align:right;line-height:1}
+.kazi .big{color:#fda4af}.sifir .big{color:#6ee7b7}
+.big span{font-size:15px;margin-left:3px}
+.mm{font-size:11px;font-weight:700;color:#94a3b8;text-align:right;margin-top:4px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.12)}
+.ab{padding:9px 6px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid #475569;background:#1e293b;color:#f1f5f9}
+.ab.sv{background:#059669;border-color:#059669;color:#fff}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1;min-height:200px;max-height:300px}
+.k{border-radius:13px;background:var(--btn);border:2px solid var(--b2);font-size:24px;font-weight:900;color:var(--tx);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.k:active{background:var(--btn2);transform:translateY(2px);box-shadow:none}
+.k.w2{grid-column:span 2}
+.k.bk{color:#e11d48;border-color:#e11d48;font-size:20px}
+.k.cl{color:var(--amb);border-color:var(--amb);font-size:12px}
+.k.dt{color:var(--sky);border-color:var(--sky);font-size:28px}
+.k.nx{background:#0284c7;border-color:#7dd3fc;color:#fff;font-size:12px}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;transform:translateX(-50%);z-index:50;padding:7px 14px;border-radius:99px;background:#1e293b;border:1px solid #475569;font-size:12px;font-weight:700;color:#fff;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92%;text-align:center}
+.toast.show{opacity:1}
+.mb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.8);display:none;flex-direction:column;justify-content:flex-end;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.mb.open{display:flex}
+.sheet{width:100%;max-width:448px;margin:0 auto;background:var(--card);border:1px solid var(--b2);border-radius:18px;padding:14px;max-height:82%;display:flex;flex-direction:column}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--b1);padding-bottom:10px;margin-bottom:8px}
+.mh h2{font-size:14px;font-weight:900}.mh p{font-size:11px;color:var(--mu)}
+.hl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.hi{border-radius:12px;background:var(--btn);border:1px solid var(--b2);padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--mu)}
+.hi b{color:var(--tx);font-size:12px}
+.hb{padding:4px 9px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;background:rgba(16,185,129,.2);color:var(--em)}
+.hb.d{background:rgba(14,165,233,.2);color:var(--sky)}.hb.k{background:rgba(244,63,94,.2);color:#e11d48}
+.in{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--b2);background:var(--btn);color:var(--tx);font-size:16px;font-weight:800;user-select:text}
+.lbl{font-size:10px;font-weight:800;color:var(--mu);display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">NİVO<span>PRO</span></div><span class="sub">● Çevrimdışı Hazır</span></div>
+  <div class="ay"><div><small>Alet Yük. (AY)</small><b id="ay" class="mono">--.--- m</b></div>
+    <button id="lockb" class="ib" onclick="toggleLockAY()" aria-label="AY kilitle">🔓</button></div>
+  <div style="display:flex;gap:5px">
+    <button class="ib" onclick="toggleSun()" aria-label="Güneş modu">☀️</button>
+    <button class="ib" onclick="openHist()">📋 <span id="hc" class="mono">0</span></button>
+  </div>
+</header>
+
+<section class="grid2">
+  <div id="box-poligon" class="box" onclick="selectField('poligon')"><div><span>1. Poligon Kotu</span><span>m</span></div><b id="val-poligon" class="mono"></b></div>
+  <div id="box-geri" class="box" onclick="selectField('geri')"><div><span>2. Nivo Okuması</span><span>GERİ (m)</span></div><b id="val-geri" class="mono"></b></div>
+  <div id="box-proje" class="box" onclick="selectField('proje')"><div><span>3. Proje Kotu</span><span>m</span></div><b id="val-proje" class="mono"></b></div>
+  <div id="box-gercek" class="box" onclick="selectField('gercek')"><div><span>4. Gerçek Okuma</span><span>MİRA (m)</span></div><b id="val-gercek" class="mono"></b></div>
+</section>
+
+<section class="tools">
+  <button class="chip" onclick="carry()">⇅ Nivo Taşı</button>
+  <button class="chip" onclick="openSlope()">◢ Eğim (+Δh)</button>
+  <button class="chip" onclick="speak()">🔊 Sesli Oku</button>
+</section>
+
+<section id="res" class="res">
+  <div class="meta"><div>Gerekli Mira: <b id="req" class="mono">--</b></div><div>Zemin Kotu: <b id="gnd" class="mono">--</b></div></div>
+  <div class="main">
+    <div><span class="badge"><span id="arr">▲</span> <span id="lab">DOLGU YAPILACAK</span></span><p id="hint" class="hint"></p></div>
+    <div><div id="cm" class="big mono">--</div><div id="mm" class="mm mono">-- mm</div></div>
+  </div>
+  <div class="acts">
+    <button class="ab" onclick="nextPoint()">↻ Yeni Nokta</button>
+    <button class="ab sv" onclick="save()">✓ Noktayı Kaydet</button>
+  </div>
+</section>
+
+<section class="pad">
+  <button class="k mono" onclick="pk('7')">7</button><button class="k mono" onclick="pk('8')">8</button><button class="k mono" onclick="pk('9')">9</button><button class="k bk" onclick="bs()">⌫</button>
+  <button class="k mono" onclick="pk('4')">4</button><button class="k mono" onclick="pk('5')">5</button><button class="k mono" onclick="pk('6')">6</button><button class="k cl" onclick="clr()">TEMİZLE</button>
+  <button class="k mono" onclick="pk('1')">1</button><button class="k mono" onclick="pk('2')">2</button><button class="k mono" onclick="pk('3')">3</button><button class="k mono" onclick="sign()">+/−</button>
+  <button class="k w2 mono" onclick="pk('0')">0</button><button class="k dt mono" onclick="pk('.')">.</button><button class="k nx" onclick="nextField()">SONRAKİ ➔</button>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<div id="slope-modal" class="mb"><div class="sheet">
+  <div class="mh"><div><h2>Eğimli Kot Hesaplayıcı</h2><p>Proje Kotuna eğim farkı ekle/çıkar</p></div><button class="ib" onclick="closeM('slope-modal')">✕</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div><label class="lbl">EĞİM (%)</label><input id="sp" class="in mono" inputmode="decimal" value="1.0" oninput="slopeCalc()"></div>
+    <div><label class="lbl">MESAFE (m)</label><input id="sd" class="in mono" inputmode="decimal" value="10" oninput="slopeCalc()"></div>
+  </div>
+  <div style="margin-top:12px;border:1px solid var(--b2);background:var(--btn);border-radius:12px;padding:10px">
+    <div style="font-size:10px;font-weight:800;color:var(--mu);text-transform:uppercase">Hesaplanan Eğim Farkı (Δh)</div>
+    <div id="sl-dh" class="mono" style="font-size:24px;font-weight:900;margin:4px 0">--</div>
+    <div id="sl-new" class="mono" style="font-size:12px;color:var(--mu);line-height:1.6"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+    <button class="ab" style="background:#e11d48;color:#fff" onclick="applySlope(-1)">▼ İniş (−Δh)</button>
+    <button class="ab" style="background:#0284c7;color:#fff" onclick="applySlope(1)">▲ Çıkış (+Δh)</button>
+  </div>
+</div></div>
+
+<div id="hist-modal" class="mb"><div class="sheet">
+  <div class="mh"><div><h2>Kayıtlı Saha Ölçümleri</h2><p>Bu cihazda saklanır</p></div>
+    <div style="display:flex;gap:5px"><button class="ib" onclick="copyHist()">Kopyala</button><button class="ib" onclick="clearHist()">Sil</button><button class="ib" onclick="closeM('hist-modal')">✕</button></div></div>
+  <div id="hl" class="hl"></div>
+</div></div>
+
+<script>
+var F=['poligon','geri','proje','gercek'];
+var S={values:{poligon:'100.000',geri:'1.450',proje:'100.200',gercek:'1.400'},ay:false,sun:false,hist:[]};
+var active='gercek',fresh=true;
+try{var d=JSON.parse(localStorage.getItem('nivopro')||'null');if(d){S.values=d.values||S.values;S.ay=!!d.ay;S.sun=!!d.sun;S.hist=d.hist||[]}}catch(e){}
+function persist(){try{localStorage.setItem('nivopro',JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms||10)}catch(e){}}
+var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2200)}
+function isLocked(f){return S.ay&&(f==='poligon'||f==='geri')}
+function selectField(f,show){if(isLocked(f)){toast('AY kilitli — önce kilidi açın');return}active=f;fresh=true;render()}
+function nextField(){buzz(12);var i=F.indexOf(active);for(var n=1;n<=4;n++){var f=F[(i+n)%4];if(!isLocked(f)){active=f;fresh=true;break}}render()}
+function pk(k){if(isLocked(active))return toast('AY kilitli');buzz();var c=S.values[active]||'';
+ if(fresh){c=(k==='.')?'0.':k;fresh=false}
+ else{if(k==='.'&&c.indexOf('.')>=0)return;if(c==='0'&&k!=='.')c=k;else{if(c.replace('-','').replace('.','').length>=8)return;c+=k}}
+ S.values[active]=c;render();persist()}
+function bs(){if(isLocked(active))return;buzz(14);var c=S.values[active]||'';fresh=false;
+ if(c.length<=1||(c.length===2&&c[0]==='-')){S.values[active]='0';fresh=true}else S.values[active]=c.slice(0,-1);render();persist()}
+function clr(){if(isLocked(active))return;buzz(18);S.values[active]='0';fresh=true;render();persist()}
+function sign(){if(isLocked(active))return;buzz();var c=S.values[active]||'0';if(c==='0')return;S.values[active]=c[0]==='-'?c.slice(1):'-'+c;fresh=false;render();persist()}
+function toggleLockAY(){buzz(15);S.ay=!S.ay;if(S.ay&&isLocked(active))active='gercek';render();persist();toast(S.ay?'Alet yüksekliği kilitlendi':'Kilit açıldı')}
+function toggleSun(){buzz(15);S.sun=!S.sun;render();persist();toast(S.sun?'Güneş altı modu':'Koyu mod')}
+function calc(){var p=parseFloat(S.values.poligon),g=parseFloat(S.values.geri),pr=parseFloat(S.values.proje),gc=parseFloat(S.values.gercek);
+ var okAy=!isNaN(p)&&!isNaN(g),ay=okAy?p+g:null;
+ if(!okAy||isNaN(pr)||isNaN(gc))return{ay:ay,valid:false};
+ var req=ay-pr;return{ay:ay,valid:true,req:req,zemin:ay-gc,cm:(gc-req)*100}}
+function render(){
+ document.body.classList.toggle('sun',S.sun);
+ F.forEach(function(f){$('val-'+f).textContent=S.values[f]===''?'0':S.values[f];
+  var b=$('box-'+f);b.classList.toggle('act',f===active);b.classList.toggle('lk',isLocked(f))});
+ $('lockb').textContent=S.ay?'🔒':'🔓';$('lockb').classList.toggle('on',S.ay);
+ $('hc').textContent=S.hist.length;
+ var r=calc();$('ay').textContent=r.ay!==null?r.ay.toFixed(3)+' m':'--.--- m';
+ if(!r.valid){$('req').textContent='--';$('gnd').textContent='--';$('cm').innerHTML='--<span>cm</span>';$('mm').textContent='-- mm';return}
+ $('req').textContent=r.req.toFixed(3)+' m';$('gnd').textContent=r.zemin.toFixed(3)+' m';
+ var cm=Math.abs(r.cm)<0.05?0:r.cm,mm=Math.round(cm*10);
+ if(cm>0){$('res').className='res';$('arr').textContent='▲';$('lab').textContent='DOLGU YAPILACAK';$('hint').textContent='Zemin proje kotundan aşağıda';$('cm').innerHTML='+'+cm.toFixed(1)+'<span>cm</span>';$('mm').textContent='+'+mm+' mm'}
+ else if(cm<0){$('res').className='res kazi';$('arr').textContent='▼';$('lab').textContent='KAZI YAPILACAK';$('hint').textContent='Zemin proje kotundan yukarıda';$('cm').innerHTML=cm.toFixed(1)+'<span>cm</span>';$('mm').textContent=mm+' mm'}
+ else{$('res').className='res sifir';$('arr').textContent='✓';$('lab').textContent='TAMAM / SIFIR KOT';$('hint').textContent='Zemin tam proje kotunda';$('cm').innerHTML='0.0<span>cm</span>';$('mm').textContent='0 mm'}}
+function nextPoint(){buzz(20);S.values.gercek='0';active='gercek';fresh=true;render();persist();toast('Gerçek okuma sıfırlandı')}
+function carry(){var r=calc();if(!r.valid)return toast('Önce geçerli bir zemin kotu girin');buzz(25);
+ var nb=r.zemin.toFixed(3);S.ay=false;S.values.poligon=nb;S.values.geri='0';active='geri';fresh=true;render();persist();toast('Yeni poligon: '+nb+' m — yeni geri okumayı girin')}
+function openSlope(){buzz();$('slope-modal').classList.add('open');slopeCalc()}
+function slopeCalc(){var pct=parseFloat(String($('sp').value).replace(',','.')),dist=parseFloat(String($('sd').value).replace(',','.')),pr=parseFloat(S.values.proje);
+ if(isNaN(pct)||isNaN(dist)){$('sl-dh').textContent='--';$('sl-new').textContent='Eğim ve mesafe girin';return}
+ var dh=pct/100*dist;$('sl-dh').textContent=(dh*100).toFixed(1)+' cm  ('+dh.toFixed(3)+' m)';
+ $('sl-new').innerHTML=isNaN(pr)?'':'Mevcut proje kotu: '+pr.toFixed(3)+' m<br>▲ Çıkış → '+(pr+dh).toFixed(3)+' m<br>▼ İniş → '+(pr-dh).toFixed(3)+' m'}
+function closeM(i){$(i).classList.remove('open')}
+function applySlope(dir){var pct=parseFloat(String($('sp').value).replace(',','.')),dist=parseFloat(String($('sd').value).replace(',','.')),pr=parseFloat(S.values.proje);
+ if(isNaN(pct)||isNaN(dist)||isNaN(pr))return toast('Geçerli eğim ve mesafe girin');buzz(20);
+ var dh=pct/100*dist*dir;S.values.proje=(pr+dh).toFixed(3);closeM('slope-modal');active='gercek';fresh=true;render();persist();
+ toast('Proje kotu: '+S.values.proje+' m ('+(dh>=0?'+':'')+(dh*100).toFixed(1)+' cm)')}
+function speak(){var r=calc();if(!r.valid)return;buzz(15);var cm=Math.abs(r.cm)<0.05?0:r.cm,t='Tamam, sıfır kot.';
+ if(cm>0)t=cm.toFixed(1).replace('.',' virgül ')+' santim dolgu yapılacak.';else if(cm<0)t=Math.abs(cm).toFixed(1).replace('.',' virgül ')+' santim kazı yapılacak.';
+ try{if('speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.speak(u)}else toast(t)}catch(e){toast(t)}}
+function save(){var r=calc();if(!r.valid)return toast('Geçerli değerler girin');buzz(25);var cm=Math.abs(r.cm)<0.05?0:r.cm;
+ S.hist.unshift({no:(S.hist.length?S.hist[0].no:0)+1,time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),ay:r.ay.toFixed(3),proje:parseFloat(S.values.proje).toFixed(3),gercek:parseFloat(S.values.gercek).toFixed(3),cm:cm});
+ if(S.hist.length>100)S.hist.pop();persist();render();toast('Nokta #'+S.hist[0].no+' kaydedildi')}
+function openHist(){buzz();$('hist-modal').classList.add('open');var l=$('hl');
+ if(!S.hist.length){l.innerHTML='<div style="text-align:center;padding:30px 0;font-size:12px;color:var(--mu)">Henüz kayıt yok.</div>';return}
+ l.innerHTML=S.hist.map(function(i){var c='',t='0.0 cm TAMAM';if(i.cm>0){c='d';t='+'+i.cm.toFixed(1)+' cm DOLGU'}else if(i.cm<0){c='k';t=i.cm.toFixed(1)+' cm KAZI'}
+  return '<div class="hi"><div><b>Nokta #'+i.no+'</b> <span class="mono">'+i.time+'</span><div class="mono" style="margin-top:2px">Proje: '+i.proje+' | Okuma: '+i.gercek+'</div></div><div class="hb mono '+c+'">'+t+'</div></div>'}).join('')}
+function clearHist(){buzz(25);S.hist=[];persist();render();openHist();toast('Kayıtlar silindi')}
+function copyHist(){if(!S.hist.length)return;var t=S.hist.map(function(i){return '#'+i.no+' ('+i.time+') | AY:'+i.ay+' | Proje:'+i.proje+' | Okuma:'+i.gercek+' -> '+(i.cm>0?'+'+i.cm.toFixed(1)+' cm DOLGU':i.cm<0?i.cm.toFixed(1)+' cm KAZI':'0.0 cm TAMAM')}).join('\n');
+ try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);toast('Panoya kopyalandı')}catch(e){toast('Kopyalanamadı')}}
+window.addEventListener('keydown',function(e){if(document.querySelector('.mb.open'))return;
+ if(e.key>='0'&&e.key<='9'){e.preventDefault();pk(e.key)}else if(e.key==='.'||e.key===','){e.preventDefault();pk('.')}
+ else if(e.key==='Backspace'){e.preventDefault();bs()}else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();nextField()}});
+render();
+</script>
+</body>
+</html>
